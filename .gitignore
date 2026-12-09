@@ -1,0 +1,13 @@
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+
+# Local scratch / intermediate production helpers
+acceptance/
+cg_voice_pack/
+concept_studio.html
+studio_turnaround.html
+srpg_skill_ui_prototype.html
+srpg_v2_template.html
+srpg_v3_25d_template.html
