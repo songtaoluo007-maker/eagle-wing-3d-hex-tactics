@@ -857,24 +857,24 @@ export class ActorManager3D {
 
   async preloadAssets() {
     const urls = [
-      '/assets/models/characters/Knight.glb',
-      '/assets/models/characters/warhorse_stylized.glb',
-      '/assets/models/characters/Rogue_Hooded.glb',
-      '/assets/models/characters/Skeleton_Warrior.glb',
-      '/assets/models/characters/Skeleton_Minion.glb',
-      '/assets/models/characters/Skeleton_Rogue.glb',
-      '/assets/models/characters/Skeleton_Mage.glb',
-      '/assets/models/weapons/war_lance.glb',
-      '/assets/models/weapons/ranger_longbow.glb',
-      '/assets/models/weapons/ranger_arrow.glb',
-      '/assets/models/weapons/quiver.gltf',
-      '/assets/models/weapons/arrow.gltf',
-      '/assets/models/weapons_skeleton/Skeleton_Shield_Large_A.gltf',
-      '/assets/models/weapons_skeleton/Skeleton_Blade.gltf',
-      '/assets/models/weapons_skeleton/Skeleton_Axe.gltf',
-      '/assets/models/weapons_skeleton/Skeleton_Crossbow.gltf',
-      '/assets/models/weapons_skeleton/Skeleton_Quiver.gltf',
-      '/assets/models/weapons_skeleton/Skeleton_Staff.gltf'
+      './assets/models/characters/Knight.glb',
+      './assets/models/characters/warhorse_stylized.glb',
+      './assets/models/characters/Rogue_Hooded.glb',
+      './assets/models/characters/Skeleton_Warrior.glb',
+      './assets/models/characters/Skeleton_Minion.glb',
+      './assets/models/characters/Skeleton_Rogue.glb',
+      './assets/models/characters/Skeleton_Mage.glb',
+      './assets/models/weapons/war_lance.glb',
+      './assets/models/weapons/ranger_longbow.glb',
+      './assets/models/weapons/ranger_arrow.glb',
+      './assets/models/weapons/quiver.gltf',
+      './assets/models/weapons/arrow.gltf',
+      './assets/models/weapons_skeleton/Skeleton_Shield_Large_A.gltf',
+      './assets/models/weapons_skeleton/Skeleton_Blade.gltf',
+      './assets/models/weapons_skeleton/Skeleton_Axe.gltf',
+      './assets/models/weapons_skeleton/Skeleton_Crossbow.gltf',
+      './assets/models/weapons_skeleton/Skeleton_Quiver.gltf',
+      './assets/models/weapons_skeleton/Skeleton_Staff.gltf'
     ];
     await Promise.all(urls.map((u) => this._loadGLTF(u)));
   }
@@ -928,13 +928,13 @@ export class ActorManager3D {
 
     if (unit.unitClass === 'cavalry') {
       // Attach Blender-sculpted medieval war lance + royal pennant cleanly along right-hand grip axis!
-      attachToBone('handslot.r', '/assets/models/weapons/war_lance.glb', [0, 0.04, 0], [-0.35, Math.PI, 0], 0.92);
+      attachToBone('handslot.r', './assets/models/weapons/war_lance.glb', [0, 0.04, 0], [-0.35, Math.PI, 0], 0.92);
     } else if (unit.unitClass === 'archer') {
-      attachToBone('spine', '/assets/models/weapons/quiver.gltf', [0.16, 0.36, -0.38], [0.12, 0, -0.34], 1.0);
+      attachToBone('spine', './assets/models/weapons/quiver.gltf', [0.16, 0.36, -0.38], [0.12, 0, -0.34], 1.0);
       // Attach custom Blender-sculpted Ranger Recurve Longbow + Nocked Arrow to left hand bone!
       const bowBone = modelScene.getObjectByName('handslot.l') || modelScene.getObjectByName('handslotl');
-      const bowTmpl = this.loadedTemplates.get('/assets/models/weapons/ranger_longbow.glb');
-      const arrTmpl = this.loadedTemplates.get('/assets/models/weapons/ranger_arrow.glb');
+      const bowTmpl = this.loadedTemplates.get('./assets/models/weapons/ranger_longbow.glb');
+      const arrTmpl = this.loadedTemplates.get('./assets/models/weapons/ranger_arrow.glb');
       if (bowBone && bowTmpl) {
         const bowHolder = new THREE.Group();
         bowHolder.name = 'RangerBowHolder';
@@ -982,16 +982,16 @@ export class ActorManager3D {
         muzzleNode = muzzle;
       }
     } else if (unit.unitClass === 'enemy_shield') {
-      attachToBone('handslot.l', '/assets/models/weapons_skeleton/Skeleton_Shield_Large_A.gltf', [0, 0, 0], [0, 0, 0], 1.2);
-      attachToBone('handslot.r', '/assets/models/weapons_skeleton/Skeleton_Blade.gltf', [0, 0, 0], [0, 0, 0], 1.15);
+      attachToBone('handslot.l', './assets/models/weapons_skeleton/Skeleton_Shield_Large_A.gltf', [0, 0, 0], [0, 0, 0], 1.2);
+      attachToBone('handslot.r', './assets/models/weapons_skeleton/Skeleton_Blade.gltf', [0, 0, 0], [0, 0, 0], 1.15);
     } else if (unit.unitClass === 'enemy_axe') {
-      attachToBone('handslot.r', '/assets/models/weapons_skeleton/Skeleton_Axe.gltf', [0, 0, 0], [0, 0, 0], 1.25);
+      attachToBone('handslot.r', './assets/models/weapons_skeleton/Skeleton_Axe.gltf', [0, 0, 0], [0, 0, 0], 1.25);
     } else if (unit.unitClass === 'enemy_archer') {
-      attachToBone('handslot.r', '/assets/models/weapons_skeleton/Skeleton_Crossbow.gltf', [0, 0, 0], [0, 0, 0], 1.15);
-      attachToBone('spine', '/assets/models/weapons_skeleton/Skeleton_Quiver.gltf', [0, 0.3, -0.26], [0.1, 0, -0.3], 1.0);
+      attachToBone('handslot.r', './assets/models/weapons_skeleton/Skeleton_Crossbow.gltf', [0, 0, 0], [0, 0, 0], 1.15);
+      attachToBone('spine', './assets/models/weapons_skeleton/Skeleton_Quiver.gltf', [0, 0.3, -0.26], [0.1, 0, -0.3], 1.0);
       muzzleNode = modelScene.getObjectByName('handslot.r') || modelScene.getObjectByName('handslotr');
     } else if (unit.unitClass === 'enemy_mage') {
-      attachToBone('handslot.r', '/assets/models/weapons_skeleton/Skeleton_Staff.gltf', [0, 0, 0], [0, 0, 0], 1.2);
+      attachToBone('handslot.r', './assets/models/weapons_skeleton/Skeleton_Staff.gltf', [0, 0, 0], [0, 0, 0], 1.2);
       muzzleNode = modelScene.getObjectByName('handslot.r') || modelScene.getObjectByName('handslotr');
     }
     return { bowRig, muzzleNode };
@@ -1002,13 +1002,13 @@ export class ActorManager3D {
     this.actors.clear();
 
     const glbMap = {
-      cavalry:      '/assets/models/characters/Knight.glb',
-      shieldbearer: '/assets/models/characters/Knight.glb',
-      archer:       '/assets/models/characters/Rogue_Hooded.glb',
-      enemy_shield: '/assets/models/characters/Skeleton_Warrior.glb',
-      enemy_axe:    '/assets/models/characters/Skeleton_Minion.glb',
-      enemy_archer: '/assets/models/characters/Skeleton_Rogue.glb',
-      enemy_mage:   '/assets/models/characters/Skeleton_Mage.glb'
+      cavalry:      './assets/models/characters/Knight.glb',
+      shieldbearer: './assets/models/characters/Knight.glb',
+      archer:       './assets/models/characters/Rogue_Hooded.glb',
+      enemy_shield: './assets/models/characters/Skeleton_Warrior.glb',
+      enemy_axe:    './assets/models/characters/Skeleton_Minion.glb',
+      enemy_archer: './assets/models/characters/Skeleton_Rogue.glb',
+      enemy_mage:   './assets/models/characters/Skeleton_Mage.glb'
     };
 
     for (const u of units) {
@@ -1027,7 +1027,7 @@ export class ActorManager3D {
 
       if (u.unitClass === 'cavalry') {
         // Unified KayKit-style rigged Royal Armored Warhorse (matching Achen's silver plate, royal blue & antique gold!)
-        const horseTmpl = this.loadedTemplates.get('/assets/models/characters/warhorse_stylized.glb');
+        const horseTmpl = this.loadedTemplates.get('./assets/models/characters/warhorse_stylized.glb');
         const horseScene = SkeletonUtils.clone(horseTmpl.scene);
         horseScene.scale.setScalar(0.90);
         horseScene.position.set(0, 0, 0.04);
@@ -1112,7 +1112,7 @@ export class ActorManager3D {
       projRoot.add(orb, halo);
     } else {
       // Custom Blender +Z-forward Ranger Arrow (steel arrowhead strictly along +Z!)
-      const arrowTmpl = this.loadedTemplates.get('/assets/models/weapons/ranger_arrow.glb');
+      const arrowTmpl = this.loadedTemplates.get('./assets/models/weapons/ranger_arrow.glb');
       const arrowMesh = arrowTmpl
         ? arrowTmpl.scene.clone(true)
         : new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.95), new THREE.MeshStandardMaterial({ color: 0xfde68a }));

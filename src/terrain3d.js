@@ -388,7 +388,7 @@ export class BattlefieldTerrain3D {
     const loader = new GLTFLoader();
     const loadModel = (file) =>
       new Promise((resolve, reject) => {
-        loader.load('/assets/models/nature/' + file, (gltf) => resolve(gltf.scene), undefined, reject);
+        loader.load('./assets/models/nature/' + file, (gltf) => resolve(gltf.scene), undefined, reject);
       });
 
     const [treeA, treeB, treesSmallA, rockA, rockB, rockC, rockD] = await Promise.all([

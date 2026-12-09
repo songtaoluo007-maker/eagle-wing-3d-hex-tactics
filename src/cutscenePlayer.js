@@ -29,7 +29,7 @@ export class CutscenePlayer {
     }
   }
 
-  async loadManifest(url = '/assets/cg/manifest.json') {
+  async loadManifest(url = './assets/cg/manifest.json') {
     try {
       const res = await fetch(url, { cache: 'no-cache' });
       if (!res.ok) return this.manifest;
@@ -257,7 +257,7 @@ export class CutscenePlayer {
           return;
         }
         const s = slides[idx++];
-        this.sbImgEl.src = s.image || '/assets/portrait_achen_256.jpg';
+        this.sbImgEl.src = s.image || './assets/portrait_achen_256.jpg';
         this.sbImgEl.classList.remove('kb-zoom');
         void this.sbImgEl.offsetWidth;
         this.sbImgEl.classList.add('kb-zoom');

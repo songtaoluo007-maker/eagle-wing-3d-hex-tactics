@@ -1,5 +1,7 @@
 # 鹰翼破阵小队 · 3D 连续地形六角格战棋 Demo
 
+> **在线直接游玩（GitHub Pages）**：https://songtaoluo007-maker.github.io/eagle-wing-3d-hex-tactics/
+
 一款基于 **Three.js** 构建的 3D 连续地形六角格战棋垂直切片（Vertical Slice），采用 **「铁铸纹章（Forged Iron Heraldry）」** 美术风格，完整实装战前/战后全屏配音 CG、骑兵/盾卫/弓手三职业骨骼动画、180° 夹击慢放 2.0s 必暴背刺 QTE、羁绊合击慢放连携、实录拟音与原创管弦战乐。
 
 ## 核心亮点

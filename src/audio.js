@@ -2,64 +2,64 @@
 // 100% Real Recorded CC0 / Public Domain Foley SFX + Local Breeze-TTS-2.cpp Neural Chinese Voices
 
 const SFX_PATHS = {
-  ui_click:          '/assets/sfx/curated/ui_click.mp3',
-  unsheathe:         '/assets/sfx/curated/unsheathe.mp3',
-  sword_slash1:      '/assets/sfx/curated/sword_slash1.mp3',
-  sword_slash2:      '/assets/sfx/curated/sword_slash2.mp3',
-  sword_heavy:       '/assets/sfx/curated/sword_heavy.mp3',
-  bow_shoot:         '/assets/sfx/curated/bow_shoot.mp3',
-  armor_shatter:     '/assets/sfx/curated/armor_shatter.mp3',
-  shield_impact:     '/assets/sfx/curated/shield_impact.mp3',
-  armor_clank:       '/assets/sfx/curated/armor_clank.mp3',
-  hit_thud:          '/assets/sfx/curated/hit_thud.mp3',
-  body_slam:         '/assets/sfx/curated/body_slam.mp3',
-  unit_hit_enemy:    '/assets/sfx/curated/unit_hit_enemy.mp3',
-  unit_death_enemy:  '/assets/sfx/curated/unit_death_enemy.mp3',
-  unit_hit_hero:     '/assets/sfx/curated/unit_hit_hero.mp3',
-  spell_impact:      '/assets/sfx/curated/spell_impact.mp3',
-  ult_slowmo_impact: '/assets/sfx/curated/ult_slowmo_impact.mp3',
+  ui_click:          './assets/sfx/curated/ui_click.mp3',
+  unsheathe:         './assets/sfx/curated/unsheathe.mp3',
+  sword_slash1:      './assets/sfx/curated/sword_slash1.mp3',
+  sword_slash2:      './assets/sfx/curated/sword_slash2.mp3',
+  sword_heavy:       './assets/sfx/curated/sword_heavy.mp3',
+  bow_shoot:         './assets/sfx/curated/bow_shoot.mp3',
+  armor_shatter:     './assets/sfx/curated/armor_shatter.mp3',
+  shield_impact:     './assets/sfx/curated/shield_impact.mp3',
+  armor_clank:       './assets/sfx/curated/armor_clank.mp3',
+  hit_thud:          './assets/sfx/curated/hit_thud.mp3',
+  body_slam:         './assets/sfx/curated/body_slam.mp3',
+  unit_hit_enemy:    './assets/sfx/curated/unit_hit_enemy.mp3',
+  unit_death_enemy:  './assets/sfx/curated/unit_death_enemy.mp3',
+  unit_hit_hero:     './assets/sfx/curated/unit_hit_hero.mp3',
+  spell_impact:      './assets/sfx/curated/spell_impact.mp3',
+  ult_slowmo_impact: './assets/sfx/curated/ult_slowmo_impact.mp3',
 
   // Redesigned Stride & Warhorse Audio (CC0 / Public Domain)
-  step_light_1:      '/assets/sfx/curated/step_light_1.mp3',
-  step_light_2:      '/assets/sfx/curated/step_light_2.mp3',
-  step_light_3:      '/assets/sfx/curated/step_light_3.mp3',
-  step_boot_1:       '/assets/sfx/curated/step_boot_1.mp3',
-  step_boot_2:       '/assets/sfx/curated/step_boot_2.mp3',
-  step_boot_3:       '/assets/sfx/curated/step_boot_3.mp3',
-  step_heavy_1:      '/assets/sfx/curated/step_heavy_1.mp3',
-  step_heavy_2:      '/assets/sfx/curated/step_heavy_2.mp3',
-  step_heavy_3:      '/assets/sfx/curated/step_heavy_3.mp3',
-  horse_hoof_1:      '/assets/sfx/curated/horse_hoof_1.mp3',
-  horse_hoof_2:      '/assets/sfx/curated/horse_hoof_2.mp3',
-  horse_hoof_3:      '/assets/sfx/curated/horse_hoof_3.mp3',
-  horse_gallop:      '/assets/sfx/curated/horse_gallop.mp3',
-  horse_neigh:       '/assets/sfx/curated/horse_neigh.mp3',
+  step_light_1:      './assets/sfx/curated/step_light_1.mp3',
+  step_light_2:      './assets/sfx/curated/step_light_2.mp3',
+  step_light_3:      './assets/sfx/curated/step_light_3.mp3',
+  step_boot_1:       './assets/sfx/curated/step_boot_1.mp3',
+  step_boot_2:       './assets/sfx/curated/step_boot_2.mp3',
+  step_boot_3:       './assets/sfx/curated/step_boot_3.mp3',
+  step_heavy_1:      './assets/sfx/curated/step_heavy_1.mp3',
+  step_heavy_2:      './assets/sfx/curated/step_heavy_2.mp3',
+  step_heavy_3:      './assets/sfx/curated/step_heavy_3.mp3',
+  horse_hoof_1:      './assets/sfx/curated/horse_hoof_1.mp3',
+  horse_hoof_2:      './assets/sfx/curated/horse_hoof_2.mp3',
+  horse_hoof_3:      './assets/sfx/curated/horse_hoof_3.mp3',
+  horse_gallop:      './assets/sfx/curated/horse_gallop.mp3',
+  horse_neigh:       './assets/sfx/curated/horse_neigh.mp3',
 
   // Original Medieval Campaign Orchestral Score & Settlement Fanfares
-  bgm_battle:        '/assets/sfx/curated/bgm_battle_original.mp3',
-  victory_fanfare:   '/assets/sfx/curated/victory_fanfare.mp3',
-  defeat_fanfare:    '/assets/sfx/curated/defeat_fanfare.mp3'
+  bgm_battle:        './assets/sfx/curated/bgm_battle_original.mp3',
+  victory_fanfare:   './assets/sfx/curated/victory_fanfare.mp3',
+  defeat_fanfare:    './assets/sfx/curated/defeat_fanfare.mp3'
 };
 
 const VOICE_PATHS = {
-  achen_select:  '/assets/voices/achen_select.mp3',
-  achen_charge:  '/assets/voices/achen_charge.mp3',
-  achen_leap:    '/assets/voices/achen_leap.mp3',
-  achen_ult:     '/assets/voices/achen_ult.mp3',
-  achen_kill:    '/assets/voices/achen_kill.mp3',
-  ryan_select:   '/assets/voices/ryan_select.mp3',
-  ryan_assist:   '/assets/voices/ryan_assist.mp3',
-  ryan_ult:      '/assets/voices/ryan_ult.mp3',
-  ryan_kill:     '/assets/voices/ryan_kill.mp3',
-  aileen_select: '/assets/voices/aileen_select.mp3',
-  aileen_assist: '/assets/voices/aileen_assist.mp3',
-  aileen_kill:   '/assets/voices/aileen_kill.mp3'
+  achen_select:  './assets/voices/achen_select.mp3',
+  achen_charge:  './assets/voices/achen_charge.mp3',
+  achen_leap:    './assets/voices/achen_leap.mp3',
+  achen_ult:     './assets/voices/achen_ult.mp3',
+  achen_kill:    './assets/voices/achen_kill.mp3',
+  ryan_select:   './assets/voices/ryan_select.mp3',
+  ryan_assist:   './assets/voices/ryan_assist.mp3',
+  ryan_ult:      './assets/voices/ryan_ult.mp3',
+  ryan_kill:     './assets/voices/ryan_kill.mp3',
+  aileen_select: './assets/voices/aileen_select.mp3',
+  aileen_assist: './assets/voices/aileen_assist.mp3',
+  aileen_kill:   './assets/voices/aileen_kill.mp3'
 };
 
 export const PORTRAIT_PATHS = {
-  achen:  '/assets/portrait_achen_256.jpg',
-  ryan:   '/assets/portrait_ryan_256.jpg',
-  aileen: '/assets/portrait_aileen_256.jpg'
+  achen:  './assets/portrait_achen_256.jpg',
+  ryan:   './assets/portrait_ryan_256.jpg',
+  aileen: './assets/portrait_aileen_256.jpg'
 };
 
 export class AudioEngine {

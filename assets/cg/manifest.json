@@ -5,28 +5,28 @@
       "title": "序章 · 谷口伏击",
       "enabled": true,
       "type": "video",
-      "src": "/assets/cg/intro_cg.mp4",
+      "src": "./assets/cg/intro_cg.mp4",
       "skippable": true,
       "playOnce": true,
       "subtitles": [],
       "fallbackStoryboard": [
         {
           "durationSec": 3.4,
-          "image": "/assets/portrait_achen_256.jpg",
+          "image": "./assets/portrait_achen_256.jpg",
           "speaker": "阿晨 · 鹰翼破阵骑",
           "voiceKey": "achen_charge",
           "text": "骸骨铁卫堵死了谷口土路……长枪已就位，看我撕开防线！"
         },
         {
           "durationSec": 3.4,
-          "image": "/assets/portrait_ryan_256.jpg",
+          "image": "./assets/portrait_ryan_256.jpg",
           "speaker": "雷恩 · 王室重盾卫",
           "voiceKey": "ryan_select",
           "text": "盾墙在此，一步不退！把他们撞到我盾前来！"
         },
         {
           "durationSec": 3.4,
-          "image": "/assets/portrait_aileen_256.jpg",
+          "image": "./assets/portrait_aileen_256.jpg",
           "speaker": "艾琳 · 高地弓手",
           "voiceKey": "aileen_select",
           "text": "风向正好，西北高地已由我接管——猎物已在射程内。"
@@ -37,7 +37,7 @@
       "title": "羁绊合击 · 铁砧破阵杀",
       "enabled": false,
       "type": "video",
-      "src": "/assets/cg/bond_ult_cg.mp4",
+      "src": "./assets/cg/bond_ult_cg.mp4",
       "skippable": true,
       "playOnce": false,
       "subtitles": [
@@ -49,14 +49,14 @@
       "title": "终章 · 破阵凯旋",
       "enabled": true,
       "type": "video",
-      "src": "/assets/cg/victory_cg.mp4",
+      "src": "./assets/cg/victory_cg.mp4",
       "skippable": true,
       "playOnce": false,
       "subtitles": [],
       "fallbackStoryboard": [
         {
           "durationSec": 3.6,
-          "image": "/assets/portrait_achen_256.jpg",
+          "image": "./assets/portrait_achen_256.jpg",
           "speaker": "阿晨 · 鹰翼破阵骑",
           "voiceKey": "achen_kill",
           "text": "谷口防线已彻底击穿！全队整备，继续向王都挺进！"
@@ -67,7 +67,7 @@
       "title": "战线失守 · 撤离重整",
       "enabled": false,
       "type": "video",
-      "src": "/assets/cg/defeat_cg.mp4",
+      "src": "./assets/cg/defeat_cg.mp4",
       "skippable": true,
       "playOnce": false,
       "subtitles": [
