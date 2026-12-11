@@ -2,6 +2,8 @@
 // Supports local .mp4 / .webm CG video playback with synchronized Chinese subtitles,
 // automatic BGM ducking/suspension, local file hot-preview, and storyboard fallback!
 
+const VIDEO_START_TIMEOUT_MS = 12000;
+
 export class CutscenePlayer {
   constructor(audioEngine) {
     this.audio = audioEngine;
@@ -144,7 +146,7 @@ export class CutscenePlayer {
     }
 
     if (result.played && cfg.playOnce) this.playedOnce.add(slotId);
-    this.overlayEl.classList.remove('open', 'no-subs');
+    this.overlayEl.classList.remove('open', 'no-subs', 'buffering');
     this.videoEl.pause();
     this.videoEl.removeAttribute('src');
     this.videoEl.load();
@@ -164,13 +166,17 @@ export class CutscenePlayer {
       video.style.display = 'block';
       video.currentTime = 0;
       video.muted = false;
-      video.src = cfg.src;
+      this.overlayEl.classList.toggle('no-subs', !Array.isArray(cfg.subtitles) || !cfg.subtitles.length);
+      this.overlayEl.classList.add('open', 'buffering');
 
       let settled = false;
       let rafId = null;
+      let startupTimer = null;
 
       const cleanup = () => {
         if (rafId) cancelAnimationFrame(rafId);
+        clearTimeout(startupTimer);
+        this.overlayEl.classList.remove('buffering');
         video.oncanplay = null;
         video.onerror = null;
         video.onended = null;
@@ -201,19 +207,21 @@ export class CutscenePlayer {
       video.onended = () => finish(false, true);
       video.oncanplay = () => {
         if (settled) return;
-        const hasSubs = Array.isArray(cfg.subtitles) && cfg.subtitles.length > 0;
-        this.overlayEl.classList.toggle('no-subs', !hasSubs);
-        this.overlayEl.classList.add('open');
-        video.play().then(() => {
-          rafId = requestAnimationFrame(tickSubtitles);
-        }).catch(() => {
+        clearTimeout(startupTimer);
+        video.oncanplay = null;
+        this.overlayEl.classList.remove('buffering');
+        const startSubtitles = () => {
+          if (!settled) rafId = requestAnimationFrame(tickSubtitles);
+        };
+        video.play().then(startSubtitles).catch(() => {
+          if (settled) return;
           // Autoplay policy fallback: play muted so CG never stalls!
           video.muted = true;
-          video.play().then(() => {
-            rafId = requestAnimationFrame(tickSubtitles);
-          }).catch(() => finish(false, false));
+          video.play().then(startSubtitles).catch(() => finish(false, false));
         });
       };
+      startupTimer = setTimeout(() => finish(false, false), VIDEO_START_TIMEOUT_MS);
+      video.src = cfg.src;
       video.load();
     });
   }
